@@ -95,8 +95,8 @@ Acesse o link acima para testar a aplicação completa em produção!
 
 1. Clone o repositório
 ```bash
-git clone https://github.com/seu-usuario/furiousofnight-super-performance.git
-cd furiousofnight-super-performance
+git clone https://github.com/furiousofnightt/projeto-IMC.git
+cd projeto-IMC
 ```
 
 2. Configure o ambiente virtual
@@ -133,7 +133,7 @@ flask run
 ## 📐 Arquitetura
 
 ```
-furiousofnight-super-performance/
+projeto-IMC/
 ├── app/
 │   ├── models/         # Modelos de dados
 │   ├── controllers/    # Controladores
@@ -217,7 +217,7 @@ git push origin feature/AmazingFeature
 **FURIOUSOFNIGHT**
 
 - 🎮 TikTok: [@furiousofnightgames](https://www.tiktok.com/@furiousofnightgames)
-- 💻 GitHub: [@furiousofnight](https://github.com/furiousofnight)
+- 💻 GitHub: [@furiousofnightt](https://github.com/furiousofnightt)
 
 ## 📝 Licença
 
