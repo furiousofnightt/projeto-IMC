@@ -1,0 +1,1104 @@
+{% extends "base.html" %}
+
+{% block title %}Resultado - SUPER PERFORMANCE{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Estilos para tela */
+    .result-container {
+        background: rgba(20, 20, 35, 0.95);
+        border-radius: 15px;
+        padding: 2rem;
+        margin: 2rem auto;
+        box-shadow: 0 0 30px rgba(0, 204, 255, 0.2);
+    }
+
+    .result-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .brand-name {
+        font-size: 3rem;
+        background: linear-gradient(45deg, var(--neon-pink), var(--electric-blue));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 1rem;
+    }
+
+    .metric-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid var(--electric-blue);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+    }
+
+    .metric-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--neon-pink);
+        box-shadow: 0 0 20px rgba(255, 0, 204, 0.2);
+    }
+
+    .metric-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .result-value {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: var(--cyber-yellow);
+        text-shadow: 0 0 15px rgba(255, 231, 66, 0.5);
+        margin: 1rem 0;
+    }
+
+    .classification {
+        font-size: 1.8rem;
+        color: var(--neon-pink);
+        text-shadow: 0 0 10px rgba(255, 0, 204, 0.3);
+        margin-top: 1rem;
+    }
+
+    .progress-container {
+        margin: 2rem 0;
+        position: relative;
+        padding: 1rem 0;
+    }
+
+    .progress-label-user,
+    .progress-label-ideal {
+        display: block;
+        margin-bottom: 0.8rem;
+        font-size: 1rem;
+        color: var(--wolf-fur);
+        font-weight: 600;
+    }
+
+    .progress-label-user strong {
+        color: var(--cyber-yellow);
+        text-shadow: 0 0 10px rgba(255, 231, 66, 0.5);
+    }
+
+    .progress-label-ideal strong {
+        color: var(--electric-blue);
+        text-shadow: 0 0 10px rgba(0, 204, 255, 0.3);
+    }
+
+    /* Barra do usuário (amarela) */
+    .progress-user {
+        height: 40px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 25px;
+        overflow: hidden;
+        border: 2px solid rgba(255, 231, 66, 0.3);
+        position: relative;
+        margin-bottom: 2.5rem;
+    }
+
+    .progress-bar-user {
+        height: 100%;
+        background: linear-gradient(90deg, var(--cyber-yellow), rgba(255, 231, 66, 0.8));
+        border-radius: 25px;
+        transition: width 1s ease;
+        position: relative;
+        box-shadow: 0 0 20px rgba(255, 231, 66, 0.4);
+        width: var(--progress-width) !important;
+        display: block !important;
+    }
+
+    /* Barra ideal (colorida) */
+    .progress-ideal {
+        height: 40px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 25px;
+        overflow: hidden;
+        border: 2px solid var(--electric-blue);
+        position: relative;
+    }
+
+    .progress-bar-ideal {
+        height: 100%;
+        background: linear-gradient(90deg, var(--neon-green), var(--electric-blue), var(--neon-pink));
+        border-radius: 25px;
+        transition: all 0.5s ease;
+        position: absolute;
+        left: var(--ideal-start);
+        width: var(--ideal-width) !important;
+        box-shadow: 0 0 20px rgba(0, 204, 255, 0.3);
+    }
+
+    /* Escala de IMC - removida a altura fixa */
+    .imc-scale {
+        position: relative;
+        margin-top: 3rem;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        gap: 5px;
+    }
+
+    .scale-marker {
+        flex: 1;
+        text-align: center;
+        color: var(--wolf-fur);
+        font-size: 0.7rem;
+        padding: 5px 2px;
+    }
+
+    .scale-marker span {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+
+    .scale-marker small {
+        display: block;
+        font-size: 0.6rem;
+        opacity: 0.7;
+        margin-top: 2px;
+    }
+
+    /* Mensagem de objetivo */
+    .objetivo-message {
+        text-align: center;
+        margin-top: 2rem;
+    }
+
+    .objetivo {
+        display: inline-block;
+        padding: 0.8rem 1.5rem;
+        border-radius: 20px;
+        font-weight: 600;
+        animation: pulseObjetivo 2s infinite;
+    }
+
+    .objetivo i {
+        margin-right: 8px;
+    }
+
+    .objetivo.ganhar {
+        background: rgba(0, 255, 0, 0.1);
+        color: var(--neon-green);
+        border: 1px solid var(--neon-green);
+    }
+
+    .objetivo.perder {
+        background: rgba(255, 0, 0, 0.1);
+        color: var(--neon-pink);
+        border: 1px solid var(--neon-pink);
+    }
+
+    .objetivo.manter {
+        background: rgba(0, 255, 255, 0.1);
+        color: var(--electric-blue);
+        border: 1px solid var(--electric-blue);
+    }
+
+    @keyframes pulseObjetivo {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+        .result-container {
+            padding: 1rem;
+            margin: 1rem;
+        }
+
+        .brand-name {
+            font-size: 2rem;
+        }
+
+        .result-header .lead {
+            font-size: 1rem;
+            padding: 0 1rem;
+        }
+
+        .metric-card {
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+        }
+
+        .classification {
+            font-size: 1.4rem;
+        }
+
+        /* Ajustes da barra de progresso para celular */
+        .progress-container {
+            margin: 1rem 0;
+            padding: 0.5rem 0;
+        }
+
+        .progress-label-user,
+        .progress-label-ideal {
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .progress-user,
+        .progress-ideal {
+            height: 32px;
+            border-radius: 20px;
+        }
+
+        .progress-user {
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar-user,
+        .progress-bar-ideal {
+            border-radius: 20px;
+        }
+
+        .imc-scale {
+            margin-top: 40px;
+            gap: 3px;
+        }
+
+        .scale-marker {
+            padding: 3px 2px;
+        }
+
+        .scale-marker span {
+            font-size: 0.65rem;
+        }
+
+        .scale-marker small {
+            font-size: 0.55rem;
+            display: none;
+        }
+    }
+
+    /* Telas extra pequenas (celular pequeno) */
+    @media (max-width: 480px) {
+        .result-container {
+            padding: 0.8rem;
+            margin: 0.5rem;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-card {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            margin: 0.5rem 0;
+        }
+
+        .classification {
+            font-size: 1.1rem;
+        }
+
+        /* Ajustes extremos para celular pequeno */
+        .progress-container {
+            margin: 0.5rem 0;
+            padding: 0;
+        }
+
+        .progress-label-user,
+        .progress-label-ideal {
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-user,
+        .progress-ideal {
+            height: 28px;
+            border-radius: 18px;
+        }
+
+        .progress-user {
+            margin-bottom: 1.8rem;
+        }
+
+        .progress-bar-user,
+        .progress-bar-ideal {
+            border-radius: 18px;
+        }
+
+        .imc-scale {
+            margin-top: 35px;
+            gap: 2px;
+        }
+
+        .scale-marker {
+            padding: 2px 1px;
+        }
+
+        .scale-marker span {
+            font-size: 0.6rem;
+        }
+
+        .scale-marker small {
+            display: none;
+        }
+
+        .objetivo {
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .objetivo i {
+            margin-right: 5px;
+        }
+    }
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-box li {
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+        }
+
+        /* Ajustes dos botões de ação */
+        .action-buttons {
+            flex-direction: column;
+            gap: 0.8rem;
+            padding: 0 1rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1rem;
+        }
+    }
+
+    /* Ajustes para telas muito pequenas */
+    @media (max-width: 360px) {
+        .brand-name {
+            font-size: 1.8rem;
+        }
+
+        .result-value {
+            font-size: 2rem;
+        }
+
+        .classification {
+            font-size: 1.2rem;
+        }
+
+        .metric-card {
+            padding: 1rem;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+        }
+
+        .metric-detail {
+            font-size: 0.8rem;
+        }
+
+        /* Simplificar escala em telas muito pequenas */
+        .scale-marker small {
+            display: none;
+        }
+
+        .scale-marker span {
+            font-size: 0.7rem;
+        }
+
+        /* Ajustar espaçamento dos marcadores */
+        .imc-markers {
+            top: -30px;
+        }
+    }
+
+    /* Ajustes para orientação paisagem em celulares */
+    @media (max-height: 600px) and (orientation: landscape) {
+        .result-container {
+            margin: 0.5rem;
+        }
+
+        .metric-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .progress-container {
+            margin: 1rem 0;
+        }
+
+        .recommendation-section {
+            margin-top: 1rem;
+        }
+
+        .action-buttons {
+            position: sticky;
+            bottom: 0;
+            background: var(--cool-gray);
+            padding: 0.5rem;
+            margin: 0;
+            flex-direction: row;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+    }
+
+    /* Adicionar classe dinâmica para largura da barra de progresso */
+    .progress-bar-width {
+        width: var(--progress-width) !important;
+        display: block !important;
+        height: 100% !important;
+    }
+
+    .progress-bar.progress-bar-width {
+        width: var(--progress-width) !important;
+    }
+
+    .progress-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.5rem;
+        color: var(--wolf-fur);
+        font-size: 0.9rem;
+    }
+
+    .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+
+    .metric-icon {
+        font-size: 2.5rem;
+        color: var(--electric-blue);
+        margin-bottom: 1rem;
+    }
+
+    .metric-value {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--cyber-yellow);
+        margin: 1rem 0;
+    }
+
+    .metric-detail {
+        color: var(--wolf-fur);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    .recommendations-section {
+        margin: 3rem 0;
+    }
+
+    .recommendation-box {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 12px;
+        padding: 2rem;
+        margin: 1.5rem 0;
+        border-left: 4px solid var(--electric-blue);
+    }
+
+    .recommendation-box h4 {
+        color: var(--electric-blue);
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .recommendation-box.nutricional {
+        border-left-color: var(--neon-green);
+    }
+
+    .recommendation-box.exercicios {
+        border-left-color: var(--neon-pink);
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 3rem;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    /* Estilos específicos para impressão */
+    @media print {
+        body {
+            background: white !important;
+            color: black !important;
+        }
+
+        .result-container {
+            background: white !important;
+            box-shadow: none !important;
+            border: 2px solid #333 !important;
+            padding: 20px !important;
+        }
+
+        .brand-name {
+            color: #333 !important;
+            -webkit-text-fill-color: #333 !important;
+            text-shadow: none !important;
+        }
+
+        .metric-card {
+            border: 2px solid #333 !important;
+            break-inside: avoid !important;
+            background: white !important;
+            page-break-inside: avoid !important;
+            color: black !important;
+        }
+
+        .result-value, .metric-value {
+            color: #000 !important;
+            -webkit-text-fill-color: #000 !important;
+            text-shadow: none !important;
+        }
+
+        .classification {
+            color: #333 !important;
+            text-shadow: none !important;
+        }
+
+        .progress {
+            border: 2px solid #333 !important;
+            print-color-adjust: exact !important;
+            -webkit-print-color-adjust: exact !important;
+        }
+
+        .progress-bar {
+            background: #333 !important;
+            print-color-adjust: exact !important;
+            -webkit-print-color-adjust: exact !important;
+        }
+
+        .metric-icon {
+            color: #333 !important;
+        }
+
+        .metric-detail {
+            color: #333 !important;
+        }
+
+        .recommendation-box {
+            border: 2px solid #333 !important;
+            border-left: 4px solid #333 !important;
+            background: white !important;
+            color: black !important;
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
+        }
+
+        .recommendation-box h4 {
+            color: #333 !important;
+        }
+
+        .action-buttons {
+            display: none !important;
+        }
+
+        /* Adicionar informações de rodapé na impressão */
+        @page {
+            margin: 2cm;
+        }
+
+        .print-footer {
+            display: block !important;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 30px;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+        }
+    }
+
+    /* Adicionando animações faltantes */
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .animate-on-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .toast.show {
+        opacity: 1;
+    }
+
+    /* Indicadores de valor ideal */
+    .weight-indicator {
+        margin-top: 1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        text-align: center;
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .weight-indicator.ideal {
+        background: rgba(0, 255, 0, 0.1);
+        color: #00ff00;
+        border: 1px solid rgba(0, 255, 0, 0.3);
+    }
+
+    .weight-indicator.above {
+        background: rgba(255, 0, 0, 0.1);
+        color: #ff4d4d;
+        border: 1px solid rgba(255, 0, 0, 0.3);
+    }
+
+    .weight-indicator.below {
+        background: rgba(255, 165, 0, 0.1);
+        color: #ffa500;
+        border: 1px solid rgba(255, 165, 0, 0.3);
+    }
+
+    /* Controle de áudio */
+    .audio-control {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--glass-bg);
+        border: 2px solid var(--electric-blue);
+        color: var(--electric-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 1000;
+        transition: all 0.3s ease;
+    }
+
+    .audio-control:hover {
+        transform: scale(1.1);
+        border-color: var(--neon-pink);
+        color: var(--neon-pink);
+    }
+
+    .audio-control.muted {
+        opacity: 0.7;
+    }
+
+    .audio-control.muted i::before {
+        content: "\f6a9";
+    }
+
+    /* Animação de clique */
+    .button-click {
+        transform: scale(0.95);
+        transition: transform 0.1s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Posicionamento dos marcadores */
+    .imc-marker[data-position="current"] {
+        left: var(--marker-position);
+    }
+
+    .imc-marker[data-position="ideal"] {
+        left: var(--marker-position);
+    }
+
+    /* Posicionamento dos marcadores de escala - Flexbox */
+    .scale-marker {
+        position: relative;
+        transform: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .scale-marker[data-position="muito-abaixo"] { order: 1; }
+    .scale-marker[data-position="abaixo"] { order: 2; }
+    .scale-marker[data-position="normal"] { order: 3; }
+    .scale-marker[data-position="sobrepeso"] { order: 4; }
+    .scale-marker[data-position="obesidade-1"] { order: 5; }
+    .scale-marker[data-position="obesidade-2"] { order: 6; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Elementos de áudio -->
+<audio id="backgroundMusic" loop>
+    <source src="{{ url_for('static', filename='audio/background.mp3') }}" type="audio/mp3">
+</audio>
+<audio id="clickSound" preload="auto">
+    <source src="{{ url_for('static', filename='audio/click.mp3') }}" type="audio/mp3">
+</audio>
+
+<!-- Controle de áudio -->
+<div class="audio-control" onclick="toggleMusic()">
+    <i class="fas fa-volume-up"></i>
+</div>
+
+<div class="container">
+    <div class="result-container animate-on-scroll">
+        <div class="result-header text-center">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" class="logo mb-4">
+            <h1 class="brand-name">SUPER PERFORMANCE</h1>
+            <p class="lead">Olá {{ nome }}, confira seus resultados detalhados:</p>
+        </div>
+
+        <!-- Card Principal do IMC -->
+        <div class="metric-card primary-result animate-on-scroll mb-5">
+            <div class="metric-header text-center">
+                <h3>Seu IMC é:</h3>
+                <div class="result-value" title="Clique para copiar">{{ "%.1f"|format(imc) }}</div>
+                <div class="classification">{{ categoria }}</div>
+            </div>
+            
+            <div class="progress-container">
+                {% set progress_width = ((imc - 16) / (40 - 16)) * 100 %}
+                {% set rounded_width = progress_width|round(0, 'floor')|int %}
+                {% if rounded_width < 0 %}{% set rounded_width = 0 %}{% endif %}
+                {% if rounded_width > 100 %}{% set rounded_width = 100 %}{% endif %}
+                
+                <!-- Rótulo da barra do usuário -->
+                <div class="progress-label-user">
+                    <span>Seu IMC: <strong>{{ "%.1f"|format(imc) }}</strong></span>
+                </div>
+                
+                <!-- Barra amarela - IMC do usuário -->
+                <div class="progress progress-user">
+                    <div class="progress-bar progress-bar-user" style="--progress-width: {{ rounded_width }}%"></div>
+                </div>
+                
+                <!-- Rótulo da barra ideal -->
+                <div class="progress-label-ideal">
+                    <span>IMC Ideal: <strong>18.5 - 24.9</strong></span>
+                </div>
+                
+                <!-- Barra colorida - Faixa ideal -->
+                <div class="progress progress-ideal">
+                    {% set ideal_min = ((18.5 - 16) / (40 - 16)) * 100 %}
+                    {% set ideal_max = ((24.9 - 16) / (40 - 16)) * 100 %}
+                    <div class="progress-bar progress-bar-ideal" style="--ideal-start: {{ ideal_min }}%; --ideal-width: {{ ideal_max - ideal_min }}%"></div>
+                </div>
+                
+                <!-- Escala de IMC com categorias -->
+                <div class="imc-scale">
+                    <div class="scale-marker" data-position="muito-abaixo">
+                        <span>16</span>
+                        <small>Muito Abaixo</small>
+                    </div>
+                    <div class="scale-marker" data-position="abaixo">
+                        <span>18.5</span>
+                        <small>Abaixo</small>
+                    </div>
+                    <div class="scale-marker" data-position="normal">
+                        <span>24.9</span>
+                        <small>Normal</small>
+                    </div>
+                    <div class="scale-marker" data-position="sobrepeso">
+                        <span>29.9</span>
+                        <small>Sobrepeso</small>
+                    </div>
+                    <div class="scale-marker" data-position="obesidade-1">
+                        <span>34.9</span>
+                        <small>Obesidade I</small>
+                    </div>
+                    <div class="scale-marker" data-position="obesidade-2">
+                        <span>40+</span>
+                        <small>Obesidade II/III</small>
+                    </div>
+                </div>
+                
+                <!-- Mensagem de objetivo -->
+                <div class="objetivo-message">
+                    {% if imc < 18.5 %}
+                        <div class="objetivo ganhar">
+                            <i class="fas fa-arrow-up"></i>
+                            Objetivo: Ganhar peso até IMC 18.5-24.9
+                        </div>
+                    {% elif imc > 24.9 %}
+                        <div class="objetivo perder">
+                            <i class="fas fa-arrow-down"></i>
+                            Objetivo: Reduzir peso até IMC 18.5-24.9
+                        </div>
+                    {% else %}
+                        <div class="objetivo manter">
+                            <i class="fas fa-check"></i>
+                            Seu IMC está na faixa ideal! Mantenha assim!
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid de Métricas -->
+        <div class="row">
+            <!-- Peso Ideal -->
+            <div class="col-lg-6 col-xl-3 mb-4">
+                <div class="metric-card h-100">
+                    <i class="fas fa-balance-scale metric-icon"></i>
+                    <h4>Peso Ideal</h4>
+                    <div class="metric-value">{{ "%.1f"|format(peso_ideal_min) }} - {{ "%.1f"|format(peso_ideal_max) }} kg</div>
+                    <div class="metric-detail">
+                        {% set peso_ideal_medio = (peso_ideal_min + peso_ideal_max) / 2 %}
+                        {% if peso > peso_ideal_medio %}
+                            <div class="weight-indicator above">
+                                <i class="fas fa-arrow-up"></i>
+                                {{ "%.1f"|format(peso - peso_ideal_medio) }}kg acima
+                            </div>
+                        {% elif peso < peso_ideal_medio %}
+                            <div class="weight-indicator below">
+                                <i class="fas fa-arrow-down"></i>
+                                {{ "%.1f"|format(peso_ideal_medio - peso) }}kg abaixo
+                            </div>
+                        {% else %}
+                            <div class="weight-indicator ideal">
+                                <i class="fas fa-check"></i>
+                                Peso Ideal
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Composição Corporal -->
+            <div class="col-lg-6 col-xl-3 mb-4">
+                <div class="metric-card h-100">
+                    <i class="fas fa-percentage metric-icon"></i>
+                    <h4>Composição Corporal</h4>
+                    <div class="metric-value">{{ "%.1f"|format(gordura_corporal) }}% Gordura</div>
+                    <div class="metric-detail">
+                        Massa Magra: {{ "%.1f"|format(massa_magra) }}kg<br>
+                        Classificação: {{ classificacao_gordura }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gasto Calórico -->
+            <div class="col-lg-6 col-xl-3 mb-4">
+                <div class="metric-card h-100">
+                    <i class="fas fa-fire metric-icon"></i>
+                    <h4>Gasto Calórico</h4>
+                    <div class="metric-value">{{ gasto_calorico|int }} kcal/dia</div>
+                    <div class="metric-detail">
+                        Metabolismo Basal: {{ tmb|int }} kcal/dia<br>
+                        Nível de Atividade: {{ nivel_atividade|title }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hidratação -->
+            <div class="col-lg-6 col-xl-3 mb-4">
+                <div class="metric-card h-100">
+                    <i class="fas fa-tint metric-icon"></i>
+                    <h4>Hidratação Recomendada</h4>
+                    <div class="metric-value">{{ "%.1f"|format(agua_diaria) }} L/dia</div>
+                    <div class="metric-detail">
+                        Recomendação baseada no seu peso e nível de atividade
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recomendações -->
+        <div class="recommendations-section mt-5">
+            <h3 class="text-center mb-4">Recomendações Personalizadas</h3>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="recommendation-box nutricional h-100">
+                        <h4><i class="fas fa-utensils"></i> Plano Nutricional</h4>
+                        {{ plano_nutricional|safe }}
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="recommendation-box exercicios h-100">
+                        <h4><i class="fas fa-dumbbell"></i> Plano de Exercícios</h4>
+                        {{ plano_exercicios|safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="action-buttons text-center mt-5">
+            <button onclick="window.print()" class="btn btn-secondary mx-2">
+                <i class="fas fa-print"></i> Imprimir Resultados
+            </button>
+            <a href="{{ url_for('historico') }}" class="btn btn-info mx-2">
+                <i class="fas fa-history"></i> Ver Histórico
+            </a>
+            <a href="{{ url_for('home') }}" class="btn btn-primary mx-2">
+                <i class="fas fa-calculator"></i> Novo Cálculo
+            </a>
+        </div>
+
+        <!-- Rodapé para impressão -->
+        <div class="print-footer" style="display: none;">
+            <p>Relatório gerado em {{ data_atual }}</p>
+            <p>SUPER PERFORMANCE - Sua análise corporal completa</p>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Primeiro definimos as variáveis do Flask como variáveis JavaScript
+    const flaskData = {
+        imc: Number('{{ imc }}'),
+        peso: Number('{{ peso }}'),
+        altura: Number('{{ altura }}'),
+        categoria: '{{ categoria }}',
+        gorduraCorporal: Number('{{ gordura_corporal }}'),
+        gastoCalorico: Number('{{ gasto_calorico }}'),
+        nome: '{{ nome }}',
+        idade: Number('{{ idade }}'),
+        sexo: '{{ sexo }}',
+        nivelAtividade: '{{ nivel_atividade }}'
+    };
+
+    // Salvar resultados no localStorage
+    const resultData = {
+        date: new Date().toISOString(),
+        ...flaskData
+    };
+
+    // Recuperar histórico existente
+    const history = JSON.parse(localStorage.getItem('imcHistory') || '[]');
+    
+    // Adicionar novo resultado
+    history.unshift(resultData);
+    
+    // Manter apenas os últimos 50 registros
+    if (history.length > 50) {
+        history.pop();
+    }
+    
+    // Salvar histórico atualizado
+    localStorage.setItem('imcHistory', JSON.stringify(history));
+
+    // Função para copiar valores ao clicar
+    const resultValues = document.querySelectorAll('.result-value');
+    resultValues.forEach(value => {
+        value.addEventListener('click', function() {
+            const text = this.textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Valor copiado para a área de transferência!');
+            });
+        });
+    });
+
+    // Função para mostrar toast
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // Animação ao rolar
+    const animateElements = document.querySelectorAll('.animate-on-scroll');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    });
+
+    animateElements.forEach(element => {
+        observer.observe(element);
+    });
+});
+
+let backgroundMusic = document.getElementById('backgroundMusic');
+let clickSound = document.getElementById('clickSound');
+let isPlaying = false;
+
+// Configurar volume inicial
+backgroundMusic.volume = 0.3;
+clickSound.volume = 0.5;
+
+function toggleMusic() {
+    const audioControl = document.querySelector('.audio-control');
+    if (isPlaying) {
+        backgroundMusic.pause();
+        audioControl.classList.add('muted');
+    } else {
+        backgroundMusic.play();
+        audioControl.classList.remove('muted');
+    }
+    isPlaying = !isPlaying;
+}
+
+// Som de clique para todos os botões
+document.querySelectorAll('button, .btn, .metric-card').forEach(element => {
+    element.addEventListener('click', () => {
+        clickSound.currentTime = 0; // Resetar o som para evitar delay
+        clickSound.play();
+        element.classList.add('button-click');
+        setTimeout(() => element.classList.remove('button-click'), 100);
+    });
+});
+
+// Iniciar música após interação do usuário
+document.addEventListener('click', () => {
+    if (!isPlaying) {
+        backgroundMusic.play();
+        isPlaying = true;
+    }
+}, { once: true });
+</script>
+{% endblock %}

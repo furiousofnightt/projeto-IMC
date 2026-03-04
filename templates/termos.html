@@ -1,0 +1,572 @@
+{% extends "base.html" %}
+
+{% block title %}Termos de Uso - SUPER PERFORMANCE{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Estilos base */
+    .terms-container {
+        padding: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .terms-header {
+        text-align: center;
+        margin-bottom: 4rem;
+        animation: fadeInDown 1s ease;
+    }
+
+    .terms-title {
+        font-size: 3.5rem;
+        background: linear-gradient(45deg, var(--neon-pink), var(--electric-blue));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 1rem;
+        text-shadow: 0 0 30px rgba(255, 0, 204, 0.7);
+        font-weight: 800;
+    }
+
+    .terms-subtitle {
+        color: var(--wolf-fur);
+        font-size: 1.3rem;
+        opacity: 1;
+        text-shadow: 0 0 10px rgba(191, 199, 213, 0.5);
+    }
+
+    .terms-section {
+        background: rgba(20, 20, 35, 0.95);
+        border: 2px solid var(--electric-blue);
+        border-radius: 15px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.5s ease-out;
+        animation-fill-mode: both;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .terms-section:hover {
+        transform: translateY(-5px);
+        border-color: var(--neon-pink);
+        box-shadow: 0 0 30px rgba(255, 0, 204, 0.3);
+    }
+
+    .section-title {
+        font-size: 2rem;
+        color: var(--electric-blue);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        text-shadow: 0 0 15px rgba(0, 204, 255, 0.5);
+    }
+
+    .section-title i {
+        margin-right: 1rem;
+        font-size: 1.8rem;
+        animation: pulseIcon 2s infinite;
+    }
+
+    .terms-content {
+        color: var(--wolf-fur);
+        font-size: 1.1rem;
+        line-height: 1.8;
+        letter-spacing: 0.5px;
+    }
+
+    .terms-content p {
+        margin-bottom: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .terms-content p:hover {
+        color: var(--color-text-bright);
+        transform: translateX(10px);
+    }
+
+    .terms-list {
+        list-style: none;
+        padding: 0;
+        margin: 1.5rem 0;
+    }
+
+    .terms-list li {
+        margin-bottom: 1rem;
+        padding-left: 2rem;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .terms-list li::before {
+        content: '⚡';
+        position: absolute;
+        left: 0;
+        color: var(--neon-pink);
+        text-shadow: 0 0 10px rgba(255, 0, 204, 0.5);
+    }
+
+    .terms-list li:hover {
+        transform: translateX(10px);
+        color: var(--color-text-bright);
+    }
+
+    .highlight-box {
+        background: rgba(255, 255, 255, 0.05);
+        border-left: 4px solid var(--neon-pink);
+        padding: 1.5rem;
+        margin: 2rem 0;
+        border-radius: 0 15px 15px 0;
+        transition: all 0.3s ease;
+    }
+
+    .highlight-box:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateX(10px);
+        box-shadow: 0 0 20px rgba(255, 0, 204, 0.2);
+    }
+
+    /* Animações */
+    @keyframes pulseIcon {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .terms-section:nth-child(1) { animation-delay: 0.1s; }
+    .terms-section:nth-child(2) { animation-delay: 0.2s; }
+    .terms-section:nth-child(3) { animation-delay: 0.3s; }
+    .terms-section:nth-child(4) { animation-delay: 0.4s; }
+    .terms-section:nth-child(5) { animation-delay: 0.5s; }
+    .terms-section:nth-child(6) { animation-delay: 0.6s; }
+
+    /* Responsividade */
+    @media (max-width: 1200px) {
+        .terms-container {
+            max-width: 95%;
+        }
+    }
+        
+    @media (max-width: 992px) {
+        .terms-title {
+            font-size: 3rem;
+        }
+        
+        .terms-section {
+            padding: 1.8rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+        }
+
+        .terms-content {
+            font-size: 1rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .terms-container {
+            padding: 1rem;
+        }
+
+        .terms-header {
+            margin-bottom: 2rem;
+        }
+        
+        .terms-title {
+            font-size: 2.5rem;
+        }
+        
+        .terms-subtitle {
+            font-size: 1.1rem;
+        }
+
+        .terms-section {
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+        }
+
+        .section-title i {
+            font-size: 1.4rem;
+        }
+        
+        .terms-content {
+            font-size: 0.95rem;
+        }
+
+        .highlight-box {
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .terms-container {
+            padding: 0.8rem;
+        }
+        
+        .terms-title {
+            font-size: 2rem;
+        }
+
+        .terms-subtitle {
+            font-size: 1rem;
+        }
+
+        .terms-section {
+            padding: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title i {
+            font-size: 1.2rem;
+            margin-right: 0.8rem;
+        }
+
+        .terms-content {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .terms-list li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .highlight-box {
+            padding: 1rem;
+            margin: 1.2rem 0;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .terms-title {
+            font-size: 1.8rem;
+        }
+        
+        .terms-subtitle {
+            font-size: 0.9rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+        }
+
+        .terms-content {
+            font-size: 0.85rem;
+        }
+    }
+
+    /* Ajustes para telas altas */
+    @media (min-height: 800px) {
+        .terms-container {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+    }
+
+    /* Ajustes para modo paisagem em dispositivos móveis */
+    @media (max-height: 600px) and (orientation: landscape) {
+        .terms-container {
+            margin: 0.5rem auto;
+        }
+
+        .terms-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .terms-section {
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+    }
+
+    /* Melhorias de interatividade */
+    .terms-list li {
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .terms-list li:hover {
+        transform: translateX(10px);
+        color: #2c3e50;
+    }
+
+    .highlight-box {
+        transition: all 0.3s ease;
+    }
+
+    .highlight-box:hover {
+        transform: scale(1.02);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Ajustes para telas muito pequenas */
+    @media (max-width: 320px) {
+        .terms-container {
+            padding: 0.5rem;
+        }
+
+        .terms-title {
+            font-size: 1.6rem;
+        }
+
+        .terms-subtitle {
+            font-size: 0.85rem;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+        }
+
+        .section-title i {
+            font-size: 1rem;
+        }
+
+        .terms-content {
+            font-size: 0.8rem;
+        }
+
+        .terms-list li {
+            padding-left: 1.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .highlight-box {
+            padding: 0.8rem;
+            margin: 1rem 0;
+        }
+    }
+
+    /* Otimização para dispositivos com tela dobrável */
+    @media (min-width: 320px) and (max-width: 767px) and (min-height: 600px) {
+        .terms-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .terms-section {
+            margin-bottom: 0.8rem;
+        }
+    }
+
+    /* Melhorias para tablets */
+    @media (min-width: 768px) and (max-width: 1024px) {
+        .terms-container {
+            max-width: 90%;
+        }
+
+        .terms-section {
+            transition: transform 0.3s ease;
+        }
+
+        .terms-section:hover {
+            transform: translateY(-5px);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Elementos de áudio -->
+<audio id="backgroundMusic" loop>
+    <source src="{{ url_for('static', filename='audio/background.mp3') }}" type="audio/mp3">
+</audio>
+<audio id="clickSound" preload="auto">
+    <source src="{{ url_for('static', filename='audio/click.mp3') }}" type="audio/mp3">
+</audio>
+
+<!-- Controle de áudio -->
+<div class="audio-control" onclick="toggleMusic()">
+    <i class="fas fa-volume-up"></i>
+</div>
+
+<div class="terms-container">
+    <div class="terms-header">
+        <h1 class="terms-title">Termos de Uso</h1>
+        <p class="terms-subtitle">Conheça as regras e condições de uso da nossa plataforma</p>
+    </div>
+
+    <div class="terms-section">
+        <h2 class="section-title">
+            <i class="fas fa-file-contract"></i>
+            Aceitação dos Termos
+        </h2>
+        <div class="terms-content">
+            <p>Ao utilizar a SUPER PERFORMANCE, você concorda com estes termos de uso. Por favor, leia-os atentamente.</p>
+            
+            <div class="highlight-box">
+                <p>O uso continuado de nossos serviços constitui a aceitação de quaisquer alterações ou modificações feitas nestes termos.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="terms-section">
+        <h2 class="section-title">
+            <i class="fas fa-user-check"></i>
+            Uso do Serviço
+        </h2>
+        <div class="terms-content">
+            <ul class="terms-list">
+                <li>O serviço é fornecido "como está", sem garantias</li>
+                <li>Você é responsável pela precisão dos dados fornecidos</li>
+                <li>O uso é pessoal e intransferível</li>
+                <li>Não é permitido usar o serviço para fins ilegais</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="terms-section">
+        <h2 class="section-title">
+            <i class="fas fa-exclamation-triangle"></i>
+            Limitações de Responsabilidade
+        </h2>
+        <div class="terms-content">
+            <ul class="terms-list">
+                <li>Os resultados são estimativas e não substituem avaliação profissional</li>
+                <li>Não nos responsabilizamos por decisões tomadas com base nos resultados</li>
+                <li>Consulte profissionais de saúde para orientações específicas</li>
+            </ul>
+            
+            <div class="highlight-box">
+                <p>As recomendações fornecidas são genéricas e não substituem o acompanhamento médico ou nutricional.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="terms-section">
+        <h2 class="section-title">
+            <i class="fas fa-copyright"></i>
+            Propriedade Intelectual
+        </h2>
+        <div class="terms-content">
+            <ul class="terms-list">
+                <li>Todo o conteúdo é protegido por direitos autorais</li>
+                <li>Não é permitida a cópia ou reprodução sem autorização</li>
+                <li>O nome e logo são marcas registradas</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="terms-section">
+        <h2 class="section-title">
+            <i class="fas fa-gavel"></i>
+            Alterações nos Termos
+        </h2>
+        <div class="terms-content">
+            <p>Reservamo-nos o direito de modificar estes termos a qualquer momento. Alterações significativas serão notificadas aos usuários.</p>
+            
+            <div class="highlight-box">
+                <p>É sua responsabilidade verificar periodicamente os termos para se manter informado sobre atualizações.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="terms-section">
+        <h2 class="section-title">
+            <i class="fas fa-handshake"></i>
+            Disposições Gerais
+        </h2>
+        <div class="terms-content">
+            <ul class="terms-list">
+                <li>Estes termos são regidos pelas leis brasileiras</li>
+                <li>Em caso de conflito, buscaremos resolução amigável</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let backgroundMusic = document.getElementById('backgroundMusic');
+    let clickSound = document.getElementById('clickSound');
+    let isPlaying = false;
+
+    // Configurar volume inicial
+    backgroundMusic.volume = 0.3;
+    clickSound.volume = 0.5;
+
+    // Verificar se a música estava tocando
+    const wasPlaying = localStorage.getItem('musicPlaying') === 'true';
+    const savedTime = parseFloat(localStorage.getItem('musicTime')) || 0;
+
+    if (wasPlaying) {
+        backgroundMusic.currentTime = savedTime;
+        backgroundMusic.play();
+        isPlaying = true;
+    }
+
+    function toggleMusic() {
+        const audioControl = document.querySelector('.audio-control');
+        if (isPlaying) {
+            backgroundMusic.pause();
+            audioControl.classList.add('muted');
+            localStorage.setItem('musicPlaying', 'false');
+        } else {
+            backgroundMusic.play();
+            audioControl.classList.remove('muted');
+            localStorage.setItem('musicPlaying', 'true');
+        }
+        isPlaying = !isPlaying;
+    }
+
+    // Som de clique para todos os botões
+    document.querySelectorAll('button, .btn, .terms-section').forEach(element => {
+        element.addEventListener('click', () => {
+            clickSound.currentTime = 0;
+            clickSound.play();
+            element.classList.add('button-click');
+            setTimeout(() => element.classList.remove('button-click'), 100);
+        });
+    });
+
+    // Salvar estado da música antes de navegar
+    window.addEventListener('beforeunload', () => {
+        if (isPlaying) {
+            localStorage.setItem('musicPlaying', 'true');
+            localStorage.setItem('musicTime', backgroundMusic.currentTime);
+        } else {
+            localStorage.setItem('musicPlaying', 'false');
+        }
+    });
+});
+</script>
+{% endblock %} 
